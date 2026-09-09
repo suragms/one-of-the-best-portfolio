@@ -1,4 +1,3 @@
-import { Toaster } from '@/components/ui/toaster';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -36,9 +35,29 @@ function AnalyticsTracker() {
   return null;
 }
 
+function ScrollToTop() {
+  const { pathname, state } = useLocation();
+
+  useEffect(() => {
+    // Skip when an anchor-scroll navigation was requested (Navigation.tsx handles scroll).
+    if (state && typeof state === 'object' && (state as { scrollTo?: string }).scrollTo) {
+      return;
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, state]);
+
+  return null;
+}
+
 const loadingFallback = (
-  <div className="flex min-h-screen items-center justify-center bg-slate-950 text-white">
-    Loading...
+  <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-slate-950" role="status" aria-live="polite">
+    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600">
+      <span className="font-display text-base font-bold text-white">S</span>
+    </div>
+    <div className="h-1 w-24 overflow-hidden rounded-full bg-slate-800">
+      <div className="h-full w-1/2 animate-[shimmer_1.2s_linear_infinite] rounded-full bg-blue-500" />
+    </div>
+    <span className="sr-only">Loading...</span>
   </div>
 );
 
@@ -46,11 +65,11 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
       <TooltipProvider>
-        <Toaster />
         <Sonner />
         <BrowserRouter>
           <>
             <AnalyticsTracker />
+            <ScrollToTop />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/home" element={<Navigate to="/" replace />} />

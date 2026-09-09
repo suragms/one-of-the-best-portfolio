@@ -8,7 +8,7 @@ export type FeedbackEntry = {
 const LOCAL_STORAGE_KEY = 'feedbacks';
 
 const getApiUrl = (): string | null => {
-  const url = (import.meta as any).env?.VITE_FEEDBACK_API_URL as string | undefined;
+  const url = (import.meta.env?.VITE_FEEDBACK_API_URL as string | undefined);
   return url && typeof url === 'string' && url.trim().length > 0 ? url : null;
 };
 

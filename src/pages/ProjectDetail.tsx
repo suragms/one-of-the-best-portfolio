@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Github } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ExternalLink, Github, Instagram } from 'lucide-react';
+
+const InstagramIcon = () => <Instagram size={16} />;
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import PageHero from '../components/PageHero';
@@ -152,10 +154,42 @@ const ProjectDetail = () => {
                 </section>
               ) : null}
 
-              {project.measurableImpact ? (
+              {project.keyFeatures && project.keyFeatures.length > 0 ? (
                 <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Key features</p>
+                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                    {project.keyFeatures.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3 rounded-xl bg-slate-950/60 p-4 text-sm font-medium leading-7 text-slate-300">
+                        <CheckCircle2 size={16} className="mt-1 shrink-0 text-blue-400" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
+
+              {project.measurableImpact ? (
+                <section className="rounded-[1.75rem] border border-blue-500/20 bg-blue-600/10 p-6">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Impact</p>
-                  <p className="mt-4 text-base font-medium leading-8 text-slate-300">{project.measurableImpact}</p>
+                  <p className="mt-4 text-base font-medium leading-8 text-slate-200">{project.measurableImpact}</p>
+                </section>
+              ) : null}
+
+              {project.whatILearned ? (
+                <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">What I learned</p>
+                  <p className="mt-4 text-base font-medium leading-8 text-slate-300">{project.whatILearned}</p>
+                </section>
+              ) : null}
+
+              {project.futureImprovements && project.futureImprovements.length > 0 ? (
+                <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Future improvements</p>
+                  <ul className="mt-4 space-y-3 text-base font-medium leading-8 text-slate-300">
+                    {project.futureImprovements.map((item) => (
+                      <li key={item}>- {item}</li>
+                    ))}
+                  </ul>
                 </section>
               ) : null}
 
@@ -180,12 +214,31 @@ const ProjectDetail = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-white/20 hover:bg-white/10"
                     >
-                      {project.sourceUrl.includes('instagram.com') ? 'Discuss project' : 'Repository'}
-                      <Github size={16} />
+                      {project.sourceUrl.includes('instagram.com') ? (
+                        <>
+                          Discuss on Instagram
+                          <InstagramIcon />
+                        </>
+                      ) : (
+                        <>
+                          Repository
+                          <Github size={16} />
+                        </>
+                      )}
                     </a>
                   ) : null}
                 </div>
               </section>
+
+              <div className="flex justify-center pt-2">
+                <Link
+                  to="/projects"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-700/50 px-6 py-3 text-sm font-semibold text-slate-300 transition-all hover:border-slate-600 hover:text-white"
+                >
+                  <ArrowLeft size={16} />
+                  Back to all projects
+                </Link>
+              </div>
             </div>
           </div>
         </section>

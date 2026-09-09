@@ -15,13 +15,13 @@ export const aboutMyJourney = [
 
 export const aboutTurningPoint = [
   'My MCA at CCSIT Thalikullam became the turning point. That is where I moved deeper into Artificial Intelligence, Machine Learning, and production-oriented software engineering.',
-  'I spent that phase learning far beyond the classroom: React, Django, ASP.NET Core, Docker, CI/CD, Rasa, and applied ML systems.',
+  'I spent that phase learning far beyond the classroom: React, Django, ASP.NET Core, Kotlin, Jetpack Compose, Docker, CI/CD, and applied AI systems.',
   'Graduating with First Class and Distinction was important, but even more important was leaving with real shipped work, live products, and experience building for actual clients.',
 ];
 
 export const aboutWhatIBuild = [
-  'Today I work as an AI Engineer and Full-Stack Developer, building AI workflows, SaaS platforms, dashboards, billing systems, and business tools.',
-  'I care about systems that are reliable, understandable, and useful in the day-to-day operations of a team or company.',
+  'Today I work as an Applied AI Engineer and Software Engineer, building AI-powered applications, automation systems, SaaS platforms, mobile apps, and intelligent products.',
+  'I learn by building. Every project is an opportunity to experiment with new technologies, improve engineering skills, and ship something useful.',
 ];
 
 export const aboutBeyondCode = [
@@ -36,10 +36,18 @@ export interface FactCard {
 }
 
 export const aboutFactCards: FactCard[] = [
-  { emoji: 'MCA', title: 'Education', value: 'First Class with Distinction' },
+  { emoji: 'AI', title: 'Primary Focus', value: 'Applied AI & Automation' },
   { emoji: 'IND', title: 'Location', value: 'Thrissur, Kerala, India' },
-  { emoji: 'AI', title: 'Role', value: 'AI Engineer and Full-Stack Developer' },
-  { emoji: 'B2B', title: 'Delivery', value: 'India and Gulf client work' },
-  { emoji: 'ML', title: 'Focus', value: 'Applied AI, SaaS, and product systems' },
-  { emoji: '22+', title: 'Output', value: '22+ projects delivered and shipped' },
+  { emoji: 'MCA', title: 'Education', value: 'First Class with Distinction' },
+  { emoji: 'SHIP', title: 'Approach', value: 'Learn → Build → Ship → Repeat' },
+  { emoji: 'STACK', title: 'Tech Stack', value: 'AI + Backend + Frontend + Mobile' },
+  { emoji: 'OPEN', title: 'Status', value: 'Open to opportunities' },
+];
+
+export const learningJourney = [
+  { phase: 'Learn', description: 'Explore new technologies, read documentation, study patterns' },
+  { phase: 'Build', description: 'Apply knowledge through hands-on projects and experiments' },
+  { phase: 'Test', description: 'Validate approaches, measure results, identify improvements' },
+  { phase: 'Improve', description: 'Refine architecture, optimize performance, enhance UX' },
+  { phase: 'Ship', description: 'Deploy to production, gather feedback, iterate' },
 ];

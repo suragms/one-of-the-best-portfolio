@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowRight, GraduationCap, MapPin, Rocket, Sparkles } from 'lucide-react';
+import { ArrowRight, GraduationCap, MapPin, Rocket, Sparkles, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
@@ -8,7 +8,7 @@ import Seo from '../components/Seo';
 import { certifications } from '../data/certifications';
 import { degrees } from '../data/education';
 import { experience } from '../data/experience';
-import { aboutMyJourney, aboutOpening, aboutTurningPoint, aboutWhatIBuild, aboutBeyondCode } from '../data/lifeStory';
+import { aboutMyJourney, aboutOpening, aboutTurningPoint, aboutWhatIBuild, aboutBeyondCode, aboutFactCards, learningJourney } from '../data/lifeStory';
 import { galleryPhotos } from '../data/photos';
 import { contact, executiveSummary, meta, personStructuredData } from '../data/site';
 
@@ -150,6 +150,56 @@ const About = () => {
                   ))}
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-slate-950 py-16 md:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-12 max-w-2xl space-y-4">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-400">Quick facts</p>
+              <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                At a glance.
+              </h2>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {aboutFactCards.map((card) => (
+                <div key={card.title} className="rounded-[1.5rem] border border-white/10 bg-slate-900/70 p-5">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 text-xs font-bold text-blue-300">
+                      {card.emoji}
+                    </span>
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">{card.title}</p>
+                      <p className="text-sm font-semibold text-white">{card.value}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-slate-900 py-16 md:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-12 max-w-2xl space-y-4">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-400">Learning philosophy</p>
+              <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                How I approach growth.
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              {learningJourney.map((step, i) => (
+                <div key={step.phase} className="flex items-center gap-4">
+                  <div className="rounded-[1.5rem] border border-white/10 bg-slate-950/60 p-5 text-center">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-400">{step.phase}</p>
+                    <p className="mt-2 max-w-[200px] text-sm font-medium leading-6 text-slate-300">{step.description}</p>
+                  </div>
+                  {i < learningJourney.length - 1 && (
+                    <ChevronRight className="hidden h-5 w-5 text-slate-600 sm:block" aria-hidden="true" />
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </section>

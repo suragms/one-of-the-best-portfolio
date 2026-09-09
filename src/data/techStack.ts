@@ -10,28 +10,26 @@ export interface TechCategory {
 export const techStackCategories: TechCategory[] = [
   {
     label: 'Frontend',
-    items: ['React 19', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS'],
+    items: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'HTML5', 'CSS3'],
   },
   {
     label: 'Backend',
-    items: ['Django', 'ASP.NET Core', 'EF Core', 'REST APIs', 'Node.js'],
+    items: ['Python', 'Django', 'ASP.NET Core', 'Node.js', 'FastAPI', 'REST APIs'],
   },
   {
     label: 'AI / ML',
-    items: [
-      'Scikit-learn',
-      'Random Forest',
-      'Data preprocessing',
-      'Model evaluation (Accuracy, Precision, Recall, F1)',
-      'Rasa',
-    ],
+    items: ['Gemini', 'scikit-learn', 'LLM Integration', 'NLP', 'Generative AI', 'Prompt Engineering'],
+  },
+  {
+    label: 'Mobile',
+    items: ['Kotlin', 'Jetpack Compose', 'Android', 'MVVM', 'Room', 'DataStore'],
   },
   {
     label: 'Database',
-    items: ['PostgreSQL', 'SQLite'],
+    items: ['PostgreSQL', 'SQLite', 'Firebase', 'Room'],
   },
   {
     label: 'DevOps',
-    items: ['Docker', 'Render', 'Netlify', 'Vercel', 'CI/CD'],
+    items: ['Docker', 'Git', 'GitHub Actions', 'Vercel', 'Firebase Hosting', 'Render'],
   },
 ];
