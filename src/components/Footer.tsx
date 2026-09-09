@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Youtube } from 'lucide-react';
+import { Github, Linkedin, Mail, Phone, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { contact, navItems } from '../data/site';
 
@@ -7,6 +7,7 @@ const socialLinks = [
   { label: 'GitHub', href: contact.github, icon: Github },
   { label: 'YouTube', href: contact.youtube, icon: Youtube },
   { label: 'Email', href: `mailto:${contact.email}`, icon: Mail },
+  { label: 'Phone', href: `tel:${contact.phone.replace(/\s+/g, '')}`, icon: Phone },
 ];
 
 const Footer = () => {

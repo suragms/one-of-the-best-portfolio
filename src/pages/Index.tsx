@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, BrainCircuit, Code2, Github, Sparkles,
   Layers, Smartphone, Bot, Search,
-  Rocket, ChevronRight, Mail, Linkedin, RotateCcw,
+  Rocket, ChevronRight, Mail, Linkedin, Phone, RotateCcw,
 } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Hero from '../components/Hero';
@@ -509,8 +509,15 @@ const Index = () => {
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
-                href={`mailto:${contact.email}`}
+                href={`tel:${contact.phone.replace(/\s+/g, '')}`}
                 className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/20"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                Call: +91 9400974150
+              </a>
+              <a
+                href={`mailto:${contact.email}`}
+                className="inline-flex items-center gap-2 rounded-full border border-slate-700/50 bg-slate-900/60 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-slate-600 hover:bg-slate-800"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 Email Me

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
-import { ArrowUpRight, Clock3, Github, Linkedin, Loader2, Mail, MapPin, Send } from 'lucide-react';
+import { ArrowUpRight, Clock3, Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
@@ -85,8 +85,9 @@ const Contact = () => {
           { label: 'Focus', value: 'AI + Full Stack' },
         ]}
         actions={[
-          { href: `mailto:${contact.email}`, label: 'Email directly', external: true },
-          { href: contact.linkedin, label: 'Message on LinkedIn', variant: 'secondary', external: true },
+          { href: `tel:${contact.phone.replace(/\s+/g, '')}`, label: 'Call: +91 9400974150', external: true },
+          { href: `mailto:${contact.email}`, label: 'Email directly', variant: 'secondary', external: true },
+          { href: contact.linkedin, label: 'LinkedIn', variant: 'secondary', external: true },
         ]}
         aside={
           <div className="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/30">
@@ -106,6 +107,7 @@ const Contact = () => {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-400">Reach out</p>
               <div className="mt-6 space-y-4">
                 {[
+                  { icon: Phone, label: 'Phone / WhatsApp', value: contact.phone, href: `tel:${contact.phone.replace(/\s+/g, '')}` },
                   { icon: Mail, label: 'Email', value: contact.email, href: `mailto:${contact.email}` },
                   { icon: Linkedin, label: 'LinkedIn', value: 'suragsunil', href: contact.linkedin },
                   { icon: Github, label: 'GitHub', value: 'suragms', href: contact.github },
