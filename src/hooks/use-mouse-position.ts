@@ -1,0 +1,37 @@
+import { useEffect, useState } from 'react';
+
+interface MousePosition {
+  x: number;
+  y: number;
+  normalizedX: number; // -1 to 1
+  normalizedY: number; // -1 to 1
+}
+
+export function useMousePosition() {
+  const [position, setPosition] = useState<MousePosition>({
+    x: 0,
+    y: 0,
+    normalizedX: 0,
+    normalizedY: 0,
+  });
+
+  useEffect(() => {
+    // Check for reduced motion preference
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      setPosition({
+        x: e.clientX,
+        y: e.clientY,
+        normalizedX: (e.clientX / window.innerWidth) * 2 - 1,
+        normalizedY: (e.clientY / window.innerHeight) * 2 - 1,
+      });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  return position;
+}

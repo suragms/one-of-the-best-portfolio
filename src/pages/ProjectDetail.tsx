@@ -1,0 +1,199 @@
+import { useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ExternalLink, Github } from 'lucide-react';
+import Navigation from '../components/Navigation';
+import Footer from '../components/Footer';
+import PageHero from '../components/PageHero';
+import Seo from '../components/Seo';
+import { getProjectBySlug } from '../data/projects';
+import { meta } from '../data/site';
+
+const projectImages: Record<string, string> = {
+  hexacv: '/homecover.jpg',
+  hexabill: '/hexastackpromotion.png',
+  'stress-detection': '/contactcover.jpg',
+};
+
+const ProjectDetail = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const project = slug ? getProjectBySlug(slug) : undefined;
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
+
+  if (!project || !slug) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-white">
+        <Seo path="/projects" title="Project not found" description="Requested project detail page could not be found." noIndex />
+        <Navigation />
+        <main className="flex min-h-screen items-center justify-center px-4 pt-24">
+          <div className="max-w-xl rounded-[2rem] border border-white/10 bg-slate-900/70 p-8 text-center">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-white">Project not found</h1>
+            <p className="mt-4 text-sm font-medium leading-7 text-slate-400">
+              The requested case study is not available at this URL.
+            </p>
+            <Link
+              to="/projects"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-500"
+            >
+              <ArrowLeft size={18} />
+              Back to projects
+            </Link>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  const projectUrl = `${meta.siteUrl}/projects/${slug}`;
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-white selection:bg-blue-500/20 selection:text-white">
+      <Seo
+        path={`/projects/${slug}`}
+        title={project.title}
+        description={project.description}
+        keywords={[...meta.keywords, project.title, ...project.techStack]}
+        image={projectImages[slug] ?? '/preview.png'}
+        type="article"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareSourceCode',
+          name: project.title,
+          url: projectUrl,
+          description: project.description,
+          programmingLanguage: project.techStack.join(', '),
+          creator: {
+            '@type': 'Person',
+            name: 'Surag M S',
+          },
+        }}
+      />
+
+      <Navigation />
+
+      <PageHero
+        eyebrow="Project Detail"
+        title={project.title}
+        description={project.description}
+        image={projectImages[slug] ?? '/preview.png'}
+        stats={[
+          { label: 'Category', value: 'Case study' },
+          { label: 'Stack items', value: `${project.techStack.length}` },
+          { label: 'Live', value: project.liveUrl && project.liveUrl !== 'coming-soon' ? 'Yes' : 'Soon' },
+          { label: 'Slug', value: slug },
+        ]}
+        actions={[
+          { href: '/projects', label: 'Back to projects', variant: 'secondary' },
+          ...(project.liveUrl && project.liveUrl !== 'coming-soon'
+            ? [{ href: project.liveUrl, label: 'Open live project', external: true as const }]
+            : []),
+        ]}
+        aside={
+          <div className="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/30">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Tech stack</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {project.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-300"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        }
+      />
+
+      <main>
+        <section className="bg-slate-950 py-16 md:py-24">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <Link to="/projects" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-300 transition hover:text-white">
+              <ArrowLeft size={16} />
+              Back to projects
+            </Link>
+
+            <div className="mt-8 grid gap-8">
+              {project.problemStatement ? (
+                <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Problem</p>
+                  <p className="mt-4 text-base font-medium leading-8 text-slate-300">{project.problemStatement}</p>
+                </section>
+              ) : null}
+
+              {project.architectureOverview ? (
+                <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Architecture</p>
+                  <p className="mt-4 text-base font-medium leading-8 text-slate-300">{project.architectureOverview}</p>
+                </section>
+              ) : null}
+
+              {project.keyDecisions && project.keyDecisions.length > 0 ? (
+                <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Key decisions</p>
+                  <ul className="mt-4 space-y-3 text-base font-medium leading-8 text-slate-300">
+                    {project.keyDecisions.map((decision) => (
+                      <li key={decision}>- {decision}</li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
+
+              {project.challengesSolved && project.challengesSolved.length > 0 ? (
+                <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Challenges solved</p>
+                  <ul className="mt-4 space-y-3 text-base font-medium leading-8 text-slate-300">
+                    {project.challengesSolved.map((challenge) => (
+                      <li key={challenge}>- {challenge}</li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
+
+              {project.measurableImpact ? (
+                <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Impact</p>
+                  <p className="mt-4 text-base font-medium leading-8 text-slate-300">{project.measurableImpact}</p>
+                </section>
+              ) : null}
+
+              <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Links</p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {project.liveUrl && project.liveUrl !== 'coming-soon' ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
+                    >
+                      Open live project
+                      <ExternalLink size={16} />
+                    </a>
+                  ) : null}
+                  {project.sourceUrl ? (
+                    <a
+                      href={project.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-white/20 hover:bg-white/10"
+                    >
+                      {project.sourceUrl.includes('instagram.com') ? 'Discuss project' : 'Repository'}
+                      <Github size={16} />
+                    </a>
+                  ) : null}
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default ProjectDetail;
