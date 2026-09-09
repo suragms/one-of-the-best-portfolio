@@ -1,11 +1,13 @@
 import { Github, Linkedin, Mail, Phone, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import WhatsAppIcon from './WhatsAppIcon';
 import { contact, navItems } from '../data/site';
 
 const socialLinks = [
   { label: 'LinkedIn', href: contact.linkedin, icon: Linkedin },
   { label: 'GitHub', href: contact.github, icon: Github },
   { label: 'YouTube', href: contact.youtube, icon: Youtube },
+  { label: 'WhatsApp', href: contact.whatsapp, icon: WhatsAppIcon },
   { label: 'Email', href: `mailto:${contact.email}`, icon: Mail },
   { label: 'Phone', href: `tel:${contact.phone.replace(/\s+/g, '')}`, icon: Phone },
 ];

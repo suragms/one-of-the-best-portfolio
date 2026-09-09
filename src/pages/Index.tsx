@@ -11,6 +11,7 @@ import Hero from '../components/Hero';
 import ProjectCard from '../components/ProjectCard';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 import { getFeaturedProjects, searchProjects, projectCategories, type ProjectCategory } from '../data/projects';
 import { skillGroups, aiLabAreas } from '../data/skills';
 import { contact, github, meta, websiteStructuredData, personStructuredData, organizationStructuredData } from '../data/site';
@@ -509,8 +510,17 @@ const Index = () => {
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
+                href={contact.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-emerald-500 hover:shadow-lg hover:shadow-emerald-500/20"
+              >
+                <WhatsAppIcon size={16} aria-hidden="true" />
+                WhatsApp
+              </a>
+              <a
                 href={`tel:${contact.phone.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/20"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-700/50 bg-slate-900/60 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-slate-600 hover:bg-slate-800"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 Call: +91 9400974150

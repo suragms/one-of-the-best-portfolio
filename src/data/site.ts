@@ -20,6 +20,7 @@ export const navItems: NavItem[] = [
 export const contact = {
   email: 'officialsurag@gmail.com',
   phone: '+91 9400974150',
+  whatsapp: 'https://wa.me/919400974150',
   linkedin: 'https://linkedin.com/in/suragsunil',
   github: 'https://github.com/suragms',
   youtube: 'https://youtube.com/@suragdevstudio',
