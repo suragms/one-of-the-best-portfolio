@@ -106,10 +106,8 @@ export const meta = {
     // Projects
     'Trendora',
     'Project-Foresight',
-    'SuragVerse',
-    'Hexabil',
+    'Hexabil Enterprises',
     'HexaCV',
-    'HexaBill',
     'Stress Detection',
     // Locations
     'Thrissur',

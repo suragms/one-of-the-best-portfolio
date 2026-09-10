@@ -128,69 +128,6 @@ export const projects: ProjectCaseStudy[] = [
     tags: ['AI', 'Web', 'Python', 'LLM'],
   },
   {
-    id: 'suragverse',
-    title: 'SuragVerse',
-    valueProposition: 'Interactive web experience and product showcase',
-    description:
-      'A modern, interactive web experience showcasing creative product thinking, frontend engineering, and modern web architecture with smooth animations and responsive design.',
-    problemStatement:
-      'A static portfolio or product page doesn\'t communicate the depth of engineering and design thinking behind a brand. The experience needs to be interactive, performant, and memorable.',
-    solution:
-      'Built SuragVerse as a premium interactive web experience with Framer Motion animations, responsive layouts, and modern frontend architecture. The project demonstrates advanced UI/UX thinking and technical execution.',
-    architectureOverview:
-      'React-based SPA with Framer Motion for animations, Tailwind CSS for styling, and component-driven architecture for maintainability and reusability.',
-    keyFeatures: [
-      'Smooth page transitions and animations',
-      'Interactive UI elements',
-      'Responsive design across all devices',
-      'Performance-optimized rendering',
-      'Modern component architecture',
-    ],
-    techStack: ['React', 'TypeScript', 'Framer Motion', 'Tailwind CSS', 'Vite'],
-    keyDecisions: [
-      'Focused on animation quality and performance balance',
-      'Used component-driven architecture for scalability',
-      'Prioritized mobile experience alongside desktop',
-    ],
-    challengesSolved: [
-      'Achieved smooth animations without sacrificing performance',
-      'Created cohesive visual language across multiple sections',
-      'Built responsive layouts that feel native on every device',
-    ],
-    whatILearned: 'Strengthened skills in premium frontend engineering, animation systems, and creating memorable user experiences through thoughtful design and technical execution.',
-    sourceUrl: 'https://github.com/suragms/suragverse.git',
-    icon: 'VERSE',
-    category: 'web',
-    tags: ['Web', 'React', 'Animation', 'Frontend'],
-  },
-  {
-    id: 'hexabil',
-    title: 'Hexabil',
-    valueProposition: 'AI-powered software experimentation and product building',
-    description:
-      'An engineering initiative exploring AI and software capabilities through practical product development, experimentation, and continuous learning.',
-    problemStatement:
-      'Building AI products requires continuous experimentation with new technologies, APIs, and approaches to find what works in practice.',
-    solution:
-      'Hexabil serves as a testing ground for AI integration, product thinking, and rapid prototyping. Each iteration explores new capabilities and refines the approach based on practical outcomes.',
-    keyFeatures: [
-      'AI integration experiments',
-      'Rapid prototyping workflow',
-      'Continuous learning approach',
-      'Practical engineering iteration',
-    ],
-    techStack: ['Python', 'React', 'AI/ML', 'API Integration'],
-    keyDecisions: [
-      'Focused on learning and iteration over premature optimization',
-      'Used the project to explore new AI capabilities',
-    ],
-    whatILearned: 'Continuously learning through practical experimentation. Each iteration teaches something new about AI integration, product design, and engineering decision-making.',
-    sourceUrl: 'https://github.com/suragms',
-    icon: 'HEXA',
-    category: 'ai',
-    tags: ['AI', 'Experimentation', 'Product Building'],
-  },
-  {
     id: 'hexacv',
     title: 'HexaCV',
     valueProposition: 'ATS resume builder with dual AI providers',
@@ -222,8 +159,8 @@ export const projects: ProjectCaseStudy[] = [
   },
   {
     id: 'hexabill',
-    title: 'HexaBill',
-    valueProposition: 'Multi-tenant billing SaaS platform',
+    title: 'Hexabil Enterprises',
+    valueProposition: 'Multi-tenant billing SaaS platform for enterprise operations',
     description:
       'Business billing platform with tenant isolation, reporting, reconciliation logic, and a production-focused stack for high-volume teams.',
     problemStatement:
@@ -352,7 +289,7 @@ export const projects: ProjectCaseStudy[] = [
 ];
 
 export function getFeaturedProjects(): ProjectCaseStudy[] {
-  return projects.filter((project) => ['trendora', 'project-foresight', 'suragverse', 'hexabil', 'hexacv', 'hexabill'].includes(project.id));
+  return projects.filter((project) => ['trendora', 'project-foresight', 'hexacv', 'hexabill'].includes(project.id));
 }
 
 export function getProjectsByCategory(category: ProjectCategory): ProjectCaseStudy[] {
