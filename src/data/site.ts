@@ -13,7 +13,6 @@ export const navItems: NavItem[] = [
   { name: 'About', href: '/about' },
   { name: 'Skills', href: '/', anchor: 'skills' },
   { name: 'Projects', href: '/', anchor: 'projects' },
-  { name: 'Journey', href: '/about' },
   { name: 'Contact', href: '/contact' },
 ];
 
@@ -30,13 +29,17 @@ export const contact = {
 
 export const hero = {
   name: 'Surag M S',
-  eyebrow: 'Applied AI Engineer • Software Engineer',
-  headline: 'Building intelligent software for real-world problems.',
+  eyebrow: 'Applied AI Engineer',
+  headline: 'I build intelligent software for real-world problems.',
   subhead:
     'Applied AI Engineer and Full-Stack Developer building AI-powered applications, automation systems, intelligent products, and scalable web/mobile experiences.',
-  ctaPrimary: { label: 'View My Work', href: '/projects' },
+  ctaPrimary: { label: 'Explore My Work', href: '/projects' },
   ctaSecondary: { label: 'Download Resume', href: '/Resume Surag M S.pdf' },
   ctaContact: { label: "Let's Connect", href: '/contact' },
+  cover: '/hero-cover.webp',
+  coverAlt:
+    'Surag M S working on his laptop — Applied AI Engineer and Full-Stack Developer',
+  floatingLabels: ['AI', 'AUTOMATION', 'PYTHON', 'FULL STACK', 'RAG', 'ANDROID'],
 };
 
 export const github = {

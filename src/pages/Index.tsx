@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ArrowRight, ArrowUpRight, BrainCircuit, Code2, Github, Sparkles,
+  ArrowRight, ArrowUpRight, BrainCircuit, Github, Sparkles,
   Layers, Smartphone, Bot, Search,
   Rocket, ChevronRight, Mail, Linkedin, Phone, RotateCcw,
 } from 'lucide-react';
@@ -63,13 +63,7 @@ const whatIBuild = [
     description: 'Native Android apps with Kotlin, Jetpack Compose, MVVM architecture, and modern mobile patterns.',
     tags: ['Kotlin', 'Compose', 'MVVM'],
   },
-  {
-    icon: Code2,
-    title: 'Machine Learning',
-    description: 'ML classification, NLP, data preprocessing, and data-driven applications with scikit-learn.',
-    tags: ['scikit-learn', 'NLP', 'Data'],
-  },
-];
+  ];
 
 /* ── Index Page ─────────────────────────────────────────────────────── */
 
