@@ -12,7 +12,7 @@ Personal developer portfolio for **Surag M S** — full-stack developer and foun
 | Command | Description |
 |---------|-------------|
 | `npm run dev` | Start dev server (port 8080) |
-| `npm run build` | Production build to `build/` |
+| `npm run build` | Production build to `dist/` |
 | `npm run preview` | Preview production build |
 | `npm run lint` | ESLint check |
 | `npm run favicon` | Generate favicon assets |
@@ -124,7 +124,7 @@ Import and iterate in components — keep UI separate from data.
 3. **Analytics tracking** — Every page view auto-tracks via `AnalyticsTracker` in App.tsx (except admin)
 4. **Images** — Store in `public/` folder, reference with root path (e.g., `/hero.jpg`)
 5. **Lazy loaded routes** — Blog and ProjectDetail use `React.lazy()` + Suspense
-6. **Build output** — Goes to `build/`, not `dist/`
+6. **Build output** — Goes to `dist/` (firebase.json serves `dist`)
 
 ---
 
@@ -137,7 +137,7 @@ npm run build
 firebase deploy
 ```
 
-Build output directory: `build/`
+Build output directory: `dist/` (matches firebase.json)
 
 ---
 

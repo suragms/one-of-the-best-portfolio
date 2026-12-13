@@ -275,9 +275,8 @@ const Hero = () => {
               variants={heroItem}
               className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]"
             >
-              I build{' '}
-              <span className="text-gradient">intelligent software</span>
-              <br className="hidden sm:block" /> for real-world problems.
+              Building <span className="text-gradient">Intelligent Software.</span>
+              <br className="hidden sm:block" /> Engineering the Future with AI.
             </motion.h1>
 
             <motion.p
@@ -300,7 +299,7 @@ const Hero = () => {
               </Link>
               <a
                 href={heroCopy.ctaSecondary.href}
-                download
+                download="Surag-M-S-Resume.pdf"
                 className="group inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/50 px-7 py-3.5 text-sm font-semibold text-slate-300 transition-all duration-300 hover:border-slate-500 hover:bg-slate-800 hover:text-white"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
@@ -317,7 +316,7 @@ const Hero = () => {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
                 </span>
-                Open to Work
+                Open to fully remote roles
               </span>
 
               <span className="hidden h-4 w-px bg-slate-700 sm:block" aria-hidden="true" />
@@ -350,8 +349,8 @@ const Hero = () => {
                 </a>
               </div>
 
-              <span className="hidden font-mono text-xs text-slate-600 sm:inline">
-                // focus: applied-ai
+              <span className="hidden font-mono text-xs text-slate-500 sm:inline" aria-hidden="true">
+                // ai-engineering · backend · full-stack
               </span>
             </motion.div>
 
@@ -381,7 +380,6 @@ const Hero = () => {
                     alt={heroCopy.coverAlt}
                     width={800}
                     height={1000}
-                    fetchpriority="high"
                     decoding="async"
                     className="h-auto w-full object-cover"
                   />
@@ -411,7 +409,6 @@ const Hero = () => {
                   alt={heroCopy.coverAlt}
                   width={800}
                   height={1000}
-                  fetchpriority="high"
                   decoding="async"
                   className="h-auto w-full object-cover"
                 />

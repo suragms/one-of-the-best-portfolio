@@ -3,19 +3,22 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, BrainCircuit, Github, Sparkles,
-  Layers, Smartphone, Bot, Search,
-  Rocket, ChevronRight, Mail, Linkedin, Phone, RotateCcw,
+  Layers, Server, Bot, GraduationCap, Award, Briefcase,
+  Rocket, ChevronRight, Mail, Linkedin, Phone,
 } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Hero from '../components/Hero';
-import ProjectCard from '../components/ProjectCard';
+import ProjectBrowser from '../components/ProjectBrowser';
 import Footer from '../components/Footer';
 import Seo from '../components/Seo';
 import WhatsAppIcon from '../components/WhatsAppIcon';
-import { getFeaturedProjects, searchProjects, projectCategories, type ProjectCategory } from '../data/projects';
+import { getFeaturedProjects, getProjectStats } from '../data/projects';
 import { skillGroups, aiLabAreas } from '../data/skills';
+import { experienceGroups, getExperienceByKind } from '../data/experience';
+import { degrees } from '../data/education';
+import { certifications } from '../data/certifications';
 import { contact, github, meta, websiteStructuredData, personStructuredData, organizationStructuredData } from '../data/site';
-import { learningJourney } from '../data/lifeStory';
+import { aboutOpening } from '../data/lifeStory';
 
 /* ── Reusable animation config ──────────────────────────────────────── */
 
@@ -42,8 +45,8 @@ const whatIBuild = [
   {
     icon: BrainCircuit,
     title: 'AI Applications',
-    description: 'LLM-powered apps, RAG systems, intelligent interfaces, and practical AI solutions using modern frameworks.',
-    tags: ['Gemini', 'LLMs', 'RAG'],
+    description: 'LLM-powered apps, agents and ML systems with provider fallbacks, evaluation and honest limits.',
+    tags: ['Gemini', 'Groq', 'Scikit-learn'],
   },
   {
     icon: Bot,
@@ -58,18 +61,16 @@ const whatIBuild = [
     tags: ['React', 'Python', '.NET'],
   },
   {
-    icon: Smartphone,
-    title: 'Mobile Applications',
-    description: 'Native Android apps with Kotlin, Jetpack Compose, MVVM architecture, and modern mobile patterns.',
-    tags: ['Kotlin', 'Compose', 'MVVM'],
+    icon: Server,
+    title: 'Backend & SaaS',
+    description: 'Multi-tenant platforms, REST APIs and data pipelines on Django, FastAPI and ASP.NET Core with PostgreSQL.',
+    tags: ['Django', 'ASP.NET Core', 'PostgreSQL'],
   },
-  ];
+];
 
 /* ── Index Page ─────────────────────────────────────────────────────── */
 
 const Index = () => {
-  const [activeFilter, setActiveFilter] = useState<ProjectCategory | 'all'>('all');
-  const [searchQuery, setSearchQuery] = useState('');
   const [expandedLab, setExpandedLab] = useState<string | null>(null);
 
   useEffect(() => {
@@ -77,18 +78,18 @@ const Index = () => {
   }, []);
 
   const featuredProjects = getFeaturedProjects();
-  const filteredProjects = searchQuery
-    ? searchProjects(searchQuery)
-    : activeFilter === 'all'
-      ? featuredProjects
-      : featuredProjects.filter((p) => p.category === activeFilter);
+  const stats = [
+    { label: 'Years building software', value: '3+' },
+    ...getProjectStats(),
+    { label: 'Public GitHub repos', value: '60+' },
+  ];
 
   return (
     <div className="min-h-screen bg-slate-950 text-white selection:bg-blue-500/30 selection:text-white">
       <Seo
         path="/"
-        title="Surag M S | Applied AI Engineer • Software Engineer"
-        description="Surag M S is an Applied AI Engineer and Software Engineer building AI-powered applications, automation systems, full-stack products, and intelligent digital experiences."
+        title="AI Engineer & Full-Stack Developer"
+        description={meta.description}
         keywords={[...meta.keywords]}
         jsonLd={[
           websiteStructuredData,
@@ -97,7 +98,7 @@ const Index = () => {
           {
             '@context': 'https://schema.org',
             '@type': 'CollectionPage',
-            name: 'Surag M S — Applied AI Engineer & Software Engineer Portfolio',
+            name: 'Surag M S — AI Engineer & Full-Stack Developer Portfolio',
             url: meta.siteUrl,
             description: 'Portfolio of Surag M S featuring AI-powered applications, automation systems, full-stack products, and intelligent digital experiences.',
           },
@@ -106,6 +107,18 @@ const Index = () => {
 
       <Navigation />
       <Hero />
+
+      {/* ─── Verified stats ───────────────────────────────────────────── */}
+      <section aria-label="Portfolio statistics" className="relative border-y border-slate-800/50 bg-slate-900/30">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-8 sm:grid-cols-4 lg:px-8">
+          {stats.map((stat) => (
+            <div key={stat.label} className="text-center">
+              <dd className="font-display text-3xl font-bold text-white">{stat.value}</dd>
+              <dt className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-400">{stat.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       {/* ─── What I Build ─────────────────────────────────────────────── */}
       <section id="expertise" className="relative border-t border-slate-800/50 py-24 lg:py-32" aria-labelledby="build-heading">
@@ -162,10 +175,10 @@ const Index = () => {
               Skills
             </span>
             <h2 id="skills-heading" className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Technical depth.
+              Technical expertise.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-400">
-              Technologies I use to build production systems, experiments, and everything in between.
+              The tools I use across AI, backend, frontend and delivery, grouped by area.
             </p>
           </motion.div>
 
@@ -182,24 +195,15 @@ const Index = () => {
                 variants={staggerItem}
                 className="rounded-2xl border border-slate-800/50 bg-slate-900/30 p-6"
               >
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">{group.category}</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-blue-300">{group.category}</h3>
                 <p className="mt-1 text-sm text-slate-400">{group.description}</p>
-                <div className="mt-4 space-y-2">
+                <ul className="mt-4 flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
-                    <div key={skill.name} className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-slate-300">{skill.name}</span>
-                      {skill.level && (
-                        <span className={`text-[10px] font-medium uppercase tracking-wider ${
-                          skill.level === 'advanced' ? 'text-blue-400' :
-                          skill.level === 'intermediate' ? 'text-slate-500' :
-                          'text-slate-600'
-                        }`}>
-                          {skill.level}
-                        </span>
-                      )}
-                    </div>
+                    <li key={skill} className="rounded-md border border-slate-700/60 bg-slate-800/60 px-2.5 py-1 text-xs font-medium text-slate-200">
+                      {skill}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </motion.div>
             ))}
           </motion.div>
@@ -214,13 +218,13 @@ const Index = () => {
               <div className="max-w-2xl">
                 <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-700/50 bg-slate-800/50 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider text-slate-300">
                   <Rocket className="h-3.5 w-3.5" aria-hidden="true" />
-                  Selected Work
+                  Featured Work
                 </span>
                 <h2 id="projects-heading" className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                  Things I&apos;ve built.
+                  Featured projects.
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-400">
-                  Things I&apos;ve built, experimented with, and learned from.
+                  Each case study states what was built, my contribution, and whether it is live, a client delivery, an internship project or a prototype.
                 </p>
               </div>
               <Link
@@ -233,75 +237,7 @@ const Index = () => {
             </div>
           </motion.div>
 
-          {/* Filter */}
-          <motion.div {...fadeUp} className="mb-10 flex flex-wrap gap-2">
-            {projectCategories.map((cat) => (
-              <button
-                key={cat.value}
-                onClick={() => { setActiveFilter(cat.value); setSearchQuery(''); }}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
-                  activeFilter === cat.value
-                    ? 'bg-blue-600 text-white'
-                    : 'border border-slate-700/50 bg-slate-900/30 text-slate-400 hover:border-slate-600 hover:text-white'
-                }`}
-                aria-pressed={activeFilter === cat.value}
-              >
-                {cat.label}
-              </button>
-            ))}
-            <div className="relative hidden sm:block sm:ml-auto">
-              <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" aria-hidden="true" />
-              <input
-                type="text"
-                placeholder="Search..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-48 rounded-full border border-slate-700/50 bg-slate-900/30 py-1.5 pl-9 pr-3 text-xs text-slate-300 placeholder:text-slate-600 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500/30"
-                aria-label="Search projects"
-              />
-            </div>
-          </motion.div>
-
-          {/* Grid */}
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {filteredProjects.map((project) => (
-              <motion.div key={project.id} variants={staggerItem}>
-                <ProjectCard
-                  title={project.title}
-                  slug={project.id}
-                  description={project.description}
-                  technologies={project.techStack}
-                  liveUrl={project.liveUrl}
-                  sourceUrl={project.sourceUrl}
-                  icon={project.icon}
-                  logoUrl={project.logoUrl}
-                  isLiveProduct={project.isLiveProduct}
-                  isPlanned={project.isPlanned}
-                  clientBadge={project.clientBadge}
-                  headlineMetric={project.headlineMetric}
-                  actionText={project.actionText}
-                />
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {filteredProjects.length === 0 && (
-            <div className="py-16 text-center text-slate-500">
-              <p className="text-base">No projects found matching your search.</p>
-              <button
-                onClick={() => { setActiveFilter('all'); setSearchQuery(''); }}
-                className="mt-3 text-sm font-medium text-blue-400 hover:text-blue-300"
-              >
-                Clear filters
-              </button>
-            </div>
-          )}
+          <ProjectBrowser source={featuredProjects} />
         </div>
       </section>
 
@@ -314,10 +250,10 @@ const Index = () => {
               AI Engineering Lab
             </span>
             <h2 id="ai-lab-heading" className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Exploring the frontier.
+              AI engineering focus areas.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-400">
-              Actively exploring and building with modern AI technologies. Click to learn more.
+              Where I apply AI in my projects. Select a card for details.
             </p>
           </motion.div>
 
@@ -332,20 +268,20 @@ const Index = () => {
               <motion.div
                 key={area.title}
                 variants={staggerItem}
-                className="group cursor-pointer rounded-2xl border border-slate-800/50 bg-slate-900/30 p-5 transition-all duration-300 hover:border-purple-500/20 hover:bg-slate-900/60"
-                onClick={() => setExpandedLab(expandedLab === area.title ? null : area.title)}
-                role="button"
-                tabIndex={0}
-                aria-expanded={expandedLab === area.title}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedLab(expandedLab === area.title ? null : area.title); } }}
+                className="rounded-2xl border border-slate-800/50 bg-slate-900/30 transition-all duration-300 hover:border-purple-500/20 hover:bg-slate-900/60"
               >
-                <div className="flex items-center justify-between">
+                <button
+                  type="button"
+                  className="flex w-full items-center justify-between p-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-400"
+                  onClick={() => setExpandedLab(expandedLab === area.title ? null : area.title)}
+                  aria-expanded={expandedLab === area.title}
+                >
                   <h3 className="text-sm font-semibold text-white">{area.title}</h3>
                   <ChevronRight
-                    className={`h-4 w-4 text-slate-600 transition-transform duration-200 ${expandedLab === area.title ? 'rotate-90' : ''}`}
+                    className={`h-4 w-4 text-slate-500 transition-transform duration-200 ${expandedLab === area.title ? 'rotate-90' : ''}`}
                     aria-hidden="true"
                   />
-                </div>
+                </button>
                 <AnimatePresence initial={false}>
                   {expandedLab === area.title && (
                     <motion.div
@@ -353,7 +289,7 @@ const Index = () => {
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.25, ease: 'easeInOut' }}
-                      className="mt-3 overflow-hidden"
+                      className="overflow-hidden px-5 pb-5"
                     >
                       <p className="text-sm leading-relaxed text-slate-400">{area.description}</p>
                       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -372,65 +308,124 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ─── Building in Public ───────────────────────────────────────── */}
-      <section className="relative py-24 lg:py-32" aria-labelledby="building-heading">
+      {/* ─── Experience & internships ─────────────────────────────────── */}
+      <section id="experience" className="relative py-24 lg:py-32" aria-labelledby="experience-heading">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <motion.div {...fadeUp} className="mb-16 max-w-2xl">
+          <motion.div {...fadeUp} className="mb-14 max-w-2xl">
             <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-700/50 bg-slate-800/50 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider text-slate-300">
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              Building in Public
+              <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
+              Experience
             </span>
-            <h2 id="building-heading" className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Every project teaches something new.
+            <h2 id="experience-heading" className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Experience, internships and training.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-400">
-              Every project is an experiment. Every experiment teaches something. Every lesson improves the next build.
+              Kept in separate groups, so employment, internships and training are never blurred together.
             </p>
           </motion.div>
 
-          {/* Learning Journey Flow */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            {learningJourney.map((step, index) => (
-              <motion.div
-                key={step.phase}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
-                className="flex items-center gap-3"
-              >
-                <div className="rounded-xl border border-slate-800/50 bg-slate-900/30 px-5 py-3 text-center transition-all hover:border-blue-500/20">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-blue-400">{step.phase}</span>
-                  <p className="mt-1 max-w-[140px] text-[11px] leading-snug text-slate-500">{step.description}</p>
+          <div className="space-y-12">
+            {experienceGroups.map((group) => (
+              <div key={group.kind}>
+                <h3 className="mb-1 text-sm font-semibold uppercase tracking-wider text-blue-300">{group.heading}</h3>
+                <p className="mb-5 text-xs text-slate-400">{group.blurb}</p>
+                <div className="grid gap-4 lg:grid-cols-2">
+                  {getExperienceByKind(group.kind).map((entry) => (
+                    <article key={entry.company + entry.title} className="rounded-2xl border border-slate-800/60 bg-slate-900/40 p-6">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{entry.period}</p>
+                      <h4 className="mt-2 text-lg font-semibold text-white">{entry.title}</h4>
+                      <p className="text-sm font-medium text-slate-300">{entry.company} · {entry.location}</p>
+                      <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-300 marker:text-slate-600">
+                        {entry.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {entry.tags.map((tag) => (
+                          <span key={tag} className="rounded-md bg-slate-800/80 px-2 py-0.5 text-[11px] font-medium text-slate-300">{tag}</span>
+                        ))}
+                      </div>
+                    </article>
+                  ))}
                 </div>
-                {index < learningJourney.length - 1 && (
-                  <ArrowRight className="hidden h-4 w-4 text-slate-700 sm:block" aria-hidden="true" />
-                )}
-              </motion.div>
+              </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Currently Building */}
-          <motion.div {...fadeUp} className="mt-16">
-            <h3 className="mb-6 text-xs font-semibold uppercase tracking-wider text-slate-500">Currently Building</h3>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                { label: 'Applied AI', desc: 'AI-powered applications and automation' },
-                { label: 'RAG Systems', desc: 'Retrieval-augmented generation architectures' },
-                { label: 'AI Agents', desc: 'Autonomous AI systems with tool use' },
-                { label: 'Android Apps', desc: 'Modern mobile experiences with Kotlin' },
-                { label: 'Full-Stack Products', desc: 'End-to-end product development' },
-                { label: 'Developer Tooling', desc: 'Tools that improve workflows' },
-              ].map((item) => (
-                <div key={item.label} className="flex items-start gap-3 rounded-xl border border-slate-800/50 bg-slate-900/20 p-4">
-                  <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-green-500" aria-hidden="true" />
-                  <div>
-                    <p className="text-sm font-medium text-white">{item.label}</p>
-                    <p className="mt-0.5 text-xs text-slate-500">{item.desc}</p>
-                  </div>
-                </div>
+      {/* ─── Education & certifications ───────────────────────────────── */}
+      <section id="education" className="relative border-y border-slate-800/50 bg-slate-900/20 py-24 lg:py-32" aria-labelledby="education-heading">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:px-8">
+          <div>
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-700/50 bg-slate-800/50 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider text-slate-300">
+              <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
+              Education
+            </span>
+            <h2 id="education-heading" className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Education.
+            </h2>
+            <div className="mt-8 space-y-4">
+              {degrees.map((degree) => (
+                <article key={degree.degree} className="rounded-2xl border border-slate-800/60 bg-slate-900/40 p-6">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{degree.period}</p>
+                  <h3 className="mt-2 text-lg font-semibold text-white">{degree.degree}</h3>
+                  <p className="text-sm text-slate-300">{degree.institution}{degree.university ? ` · ${degree.university}` : ''}</p>
+                  <p className="mt-3 text-sm font-semibold text-blue-300">{degree.grade}</p>
+                </article>
               ))}
             </div>
+          </div>
+
+          <div>
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-700/50 bg-slate-800/50 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider text-slate-300">
+              <Award className="h-3.5 w-3.5" aria-hidden="true" />
+              Certifications
+            </span>
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Certifications.
+            </h2>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {certifications.map((cert) => (
+                <li key={cert.credentialId} className="rounded-xl border border-slate-800/60 bg-slate-900/40 p-4">
+                  <p className="text-sm font-semibold text-white">{cert.name}</p>
+                  <p className="mt-1 text-xs text-slate-400">{cert.issuer} · {cert.date}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── About teaser ─────────────────────────────────────────────── */}
+      <section id="about" className="relative py-24 lg:py-32" aria-labelledby="about-heading">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[0.7fr_1.3fr] lg:px-8">
+          <motion.div {...fadeUp} className="mx-auto w-full max-w-[320px]">
+            <img
+              src="/my.webp"
+              alt="Portrait of Surag M S"
+              width={640}
+              height={800}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full rounded-3xl border border-white/10 object-cover object-top shadow-2xl shadow-blue-950/40"
+            />
+          </motion.div>
+          <motion.div {...fadeUp}>
+            <h2 id="about-heading" className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              About me.
+            </h2>
+            <div className="mt-6 space-y-4">
+              {aboutOpening.map((paragraph) => (
+                <p key={paragraph} className="text-base leading-relaxed text-slate-300">{paragraph}</p>
+              ))}
+              <p className="text-base leading-relaxed text-slate-300">
+                I am looking for fully remote opportunities where I can contribute to AI and backend engineering.
+              </p>
+            </div>
+            <Link to="/about" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-300 hover:text-blue-200">
+              Read my full story <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </motion.div>
         </div>
       </section>
@@ -475,7 +470,7 @@ const Index = () => {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="/Resume Surag M S.pdf"
-                download
+                download="Surag-M-S-Resume.pdf"
                 className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/20"
               >
                 Download Resume
@@ -500,7 +495,8 @@ const Index = () => {
               <span className="text-gradient">intelligent.</span>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-400">
-              Have an idea, project, or opportunity? I&apos;d be happy to connect.
+              Hiring for a remote AI, backend or full-stack role, or have a project in mind? Reach out by email, WhatsApp or the contact form.
+              <Link to="/contact" className="ml-1 font-semibold text-blue-300 hover:text-blue-200">Open the contact form.</Link>
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
@@ -517,7 +513,7 @@ const Index = () => {
                 className="inline-flex items-center gap-2 rounded-full border border-slate-700/50 bg-slate-900/60 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-slate-600 hover:bg-slate-800"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
-                Call: +91 9400974150
+                Call
               </a>
               <a
                 href={`mailto:${contact.email}`}

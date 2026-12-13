@@ -2,31 +2,29 @@
  * Structured copy for the About section.
  */
 
-export const aboutOpening: [string, string] = [
-  'I was born with a physical disability, but I never allowed that to define the scale of my ambition.',
-  'My work is shaped by discipline, patience, and a strong belief that consistency changes outcomes.',
+export const aboutOpening: string[] = [
+  "I'm Surag M S, an AI Engineer and Full-Stack Developer from Thrissur, Kerala, India.",
+  'I am physically disabled: I cannot walk independently or write by hand. I build software with an on-screen keyboard, voice commands and voice assistants, alongside AI development tools such as ChatGPT, Cursor and Claude Code.',
 ];
 
 export const aboutMyJourney = [
-  'I am Surag Sunil from Thrissur, Kerala. From an early age, I learned to approach challenges with focus instead of hesitation.',
-  'My school years helped build confidence, structure, and an interest in computers that later became a serious path in software.',
-  'During BCA, programming became more than a subject. It became the way I could build, express ideas, and solve practical problems.',
+  'Programming became the way I could build, express ideas and solve practical problems. During my BCA (SNGC Nattika, 2019–2023) I moved from curiosity to real software, and I started working professionally in 2022.',
+  'Over the following years I trained in Python, worked as a Django developer, and interned in machine learning before joining HexaStack Solutions to ship SaaS and enterprise products.',
 ];
 
 export const aboutTurningPoint = [
-  'My MCA at CCSIT Thalikullam became the turning point. That is where I moved deeper into Artificial Intelligence, Machine Learning, and production-oriented software engineering.',
-  'I spent that phase learning far beyond the classroom: React, Django, ASP.NET Core, Kotlin, Jetpack Compose, Docker, CI/CD, and applied AI systems.',
-  'Graduating with First Class and Distinction was important, but even more important was leaving with real shipped work, live products, and experience building for actual clients.',
+  'My MCA at CCSIT Thalikkulam (University of Calicut, 2023–2025, CGPA 8.39, First Class with Distinction) is where AI and ML became central, alongside React, Django, ASP.NET Core, Docker and CI/CD.',
+  'I left with shipped work: production billing platforms, a live AI resume builder, and ML projects built honestly, with their limits stated.',
 ];
 
 export const aboutWhatIBuild = [
-  'Today I work as an Applied AI Engineer and Software Engineer, building AI-powered applications, automation systems, SaaS platforms, mobile apps, and intelligent products.',
-  'I learn by building. Every project is an opportunity to experiment with new technologies, improve engineering skills, and ship something useful.',
+  'Today I build AI-powered applications, multi-tenant SaaS platforms, automation workflows and full-stack products, and I care as much about architecture and correctness as about features.',
+  'My accessibility needs shaped how I work: I rely on tooling, automation and clear structure, which makes me deliberate about maintainable code, good documentation and workflows that do not depend on manual effort.',
 ];
 
 export const aboutBeyondCode = [
-  'Outside software, I enjoy travel and photography. Both help me slow down, observe patterns, and keep perspective.',
-  'My approach is simple: hard work over excuses, clarity over noise, consistency over shortcuts, and growth over fear.',
+  'I am looking for fully remote or work-from-home roles, where outcomes and communication matter most, and I collaborate comfortably across time zones.',
+  "I'm also designing the AI Accessibility Super App, an accessibility-first product informed by my own daily experience with assistive technology.",
 ];
 
 export interface FactCard {
@@ -36,18 +34,18 @@ export interface FactCard {
 }
 
 export const aboutFactCards: FactCard[] = [
-  { emoji: 'AI', title: 'Primary Focus', value: 'Applied AI & Automation' },
-  { emoji: 'IND', title: 'Location', value: 'Thrissur, Kerala, India' },
-  { emoji: 'MCA', title: 'Education', value: 'First Class with Distinction' },
-  { emoji: 'SHIP', title: 'Approach', value: 'Learn → Build → Ship → Repeat' },
-  { emoji: 'STACK', title: 'Tech Stack', value: 'AI + Backend + Frontend + Mobile' },
-  { emoji: 'OPEN', title: 'Status', value: 'Open to opportunities' },
+  { emoji: 'AI', title: 'Primary focus', value: 'Applied AI, backend and full-stack engineering' },
+  { emoji: 'IN', title: 'Location', value: 'Thrissur, Kerala, India' },
+  { emoji: 'MCA', title: 'Education', value: 'MCA, CGPA 8.39, First Class with Distinction' },
+  { emoji: 'XP', title: 'Experience', value: '3+ years hands-on development' },
+  { emoji: 'WFH', title: 'Work preference', value: 'Fully remote / work from home' },
+  { emoji: 'A11Y', title: 'Workflow', value: 'Voice, on-screen keyboard and AI tools' },
 ];
 
 export const learningJourney = [
-  { phase: 'Learn', description: 'Explore new technologies, read documentation, study patterns' },
-  { phase: 'Build', description: 'Apply knowledge through hands-on projects and experiments' },
-  { phase: 'Test', description: 'Validate approaches, measure results, identify improvements' },
-  { phase: 'Improve', description: 'Refine architecture, optimize performance, enhance UX' },
-  { phase: 'Ship', description: 'Deploy to production, gather feedback, iterate' },
+  { phase: 'Learn', description: 'Study documentation, patterns and trade-offs' },
+  { phase: 'Build', description: 'Apply it in real projects' },
+  { phase: 'Test', description: 'Validate, measure and find weaknesses' },
+  { phase: 'Improve', description: 'Refine architecture, performance and UX' },
+  { phase: 'Ship', description: 'Deploy, gather feedback, iterate' },
 ];

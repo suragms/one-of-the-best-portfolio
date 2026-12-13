@@ -1,125 +1,81 @@
 /**
- * Skills organized by category for the portfolio.
+ * Skills grouped by area. Deliberately no percentage bars: groups and the AI-lab notes
+ * communicate breadth without inventing numbers.
  */
 
 export interface SkillGroup {
   category: string;
   description: string;
-  skills: SkillItem[];
-}
-
-export interface SkillItem {
-  name: string;
-  level?: 'advanced' | 'intermediate' | 'learning';
+  skills: string[];
 }
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: 'AI & Applied AI',
-    description: 'Building intelligent systems with modern AI tools and techniques.',
-    skills: [
-      { name: 'Generative AI', level: 'intermediate' },
-      { name: 'LLM Applications', level: 'intermediate' },
-      { name: 'RAG', level: 'learning' },
-      { name: 'AI Automation', level: 'intermediate' },
-      { name: 'Prompt Engineering', level: 'intermediate' },
-      { name: 'AI Agents', level: 'learning' },
-      { name: 'NLP', level: 'intermediate' },
-      { name: 'Machine Learning', level: 'intermediate' },
-      { name: 'Data Science', level: 'intermediate' },
-    ],
+    category: 'Programming',
+    description: 'Languages I write production code in.',
+    skills: ['Python', 'JavaScript', 'TypeScript', 'C#', 'SQL'],
   },
   {
     category: 'Backend',
-    description: 'Server-side engineering and API development.',
-    skills: [
-      { name: 'Python', level: 'advanced' },
-      { name: 'Django', level: 'advanced' },
-      { name: 'FastAPI', level: 'intermediate' },
-      { name: 'ASP.NET Core', level: 'intermediate' },
-      { name: 'Node.js', level: 'intermediate' },
-      { name: 'REST APIs', level: 'advanced' },
-    ],
+    description: 'APIs, services and server-side architecture.',
+    skills: ['Django', 'Django REST Framework', 'FastAPI', 'ASP.NET Core', 'Node.js', 'Express'],
   },
   {
     category: 'Frontend',
-    description: 'Modern web interfaces and component architecture.',
-    skills: [
-      { name: 'React', level: 'advanced' },
-      { name: 'TypeScript', level: 'advanced' },
-      { name: 'JavaScript', level: 'advanced' },
-      { name: 'HTML5', level: 'advanced' },
-      { name: 'CSS3', level: 'advanced' },
-      { name: 'Tailwind CSS', level: 'advanced' },
-    ],
+    description: 'Accessible, responsive interfaces.',
+    skills: ['React', 'Vite', 'Tailwind CSS', 'HTML5', 'CSS3'],
   },
   {
-    category: 'Mobile',
-    description: 'Native Android development with modern tooling.',
-    skills: [
-      { name: 'Kotlin', level: 'intermediate' },
-      { name: 'Jetpack Compose', level: 'intermediate' },
-      { name: 'Android', level: 'intermediate' },
-      { name: 'MVVM', level: 'intermediate' },
-    ],
+    category: 'AI & ML',
+    description: 'Applied machine learning and LLM integration.',
+    skills: ['Scikit-learn', 'TensorFlow', 'Keras', 'NLP', 'Rasa', 'Gemini API', 'Groq API', 'LLMs', 'RAG'],
   },
   {
-    category: 'Data & ML',
-    description: 'Data processing, storage, and machine learning.',
-    skills: [
-      { name: 'SQL', level: 'advanced' },
-      { name: 'PostgreSQL', level: 'advanced' },
-      { name: 'SQLite', level: 'intermediate' },
-      { name: 'Room', level: 'intermediate' },
-      { name: 'scikit-learn', level: 'intermediate' },
-      { name: 'Data Preprocessing', level: 'intermediate' },
-    ],
+    category: 'Databases',
+    description: 'Relational and document stores.',
+    skills: ['PostgreSQL', 'MongoDB', 'MySQL', 'SQLite', 'Firebase'],
   },
   {
-    category: 'Tools & Platforms',
-    description: 'Development tooling and deployment infrastructure.',
-    skills: [
-      { name: 'Git', level: 'advanced' },
-      { name: 'GitHub', level: 'advanced' },
-      { name: 'VS Code', level: 'advanced' },
-      { name: 'Vite', level: 'advanced' },
-      { name: 'Firebase', level: 'intermediate' },
-      { name: 'Vercel', level: 'intermediate' },
-      { name: 'Docker', level: 'intermediate' },
-      { name: 'Render', level: 'intermediate' },
-    ],
+    category: 'DevOps & Deployment',
+    description: 'Shipping and running software.',
+    skills: ['Docker', 'GitHub Actions', 'CI/CD', 'Render', 'Vercel', 'Firebase Hosting', 'Netlify'],
+  },
+  {
+    category: 'Tools & AI-assisted workflow',
+    description: 'The toolchain behind my daily development.',
+    skills: ['Git', 'GitHub', 'Postman', 'Cursor', 'Claude Code', 'ChatGPT'],
   },
 ];
 
 export const aiLabAreas = [
   {
-    title: 'Generative AI',
-    description: 'Building applications that leverage generative AI for content creation, analysis, and intelligent automation.',
-    technologies: ['Gemini', 'GPT', 'LLMs'],
+    title: 'Generative AI & LLM apps',
+    description: 'Gemini and Groq integrations, provider fallback chains and server-side proxies so API keys never reach the browser (HexaCV, Onam Connect, Dynamic AI Chatbot).',
+    technologies: ['Gemini API', 'Groq API', 'Prompt design'],
   },
   {
-    title: 'RAG Systems',
-    description: 'Implementing retrieval-augmented generation to ground AI responses in domain-specific knowledge.',
-    technologies: ['Vector Search', 'Embeddings', 'LLMs'],
+    title: 'RAG & agents',
+    description: 'Semantic memory with pgvector and LangGraph-orchestrated agents that attach provenance to every insight (Personalized AI Agent).',
+    technologies: ['pgvector', 'LangGraph', 'Embeddings'],
   },
   {
-    title: 'AI Agents',
-    description: 'Designing autonomous AI systems that can reason, plan, and execute multi-step tasks.',
-    technologies: ['LangChain', 'Tool Use', 'Planning'],
+    title: 'NLP & conversational AI',
+    description: 'Intent classification, entity recognition, sentiment analysis and Rasa dialogue systems.',
+    technologies: ['NLTK', 'spaCy', 'Rasa'],
   },
   {
-    title: 'AI Automation',
-    description: 'Creating intelligent automation workflows that reduce manual effort and improve consistency.',
-    technologies: ['Workflow Design', 'API Integration', 'Scheduling'],
+    title: 'Machine learning',
+    description: 'Forecasting, calibrated classification and honest evaluation: backtests, class-imbalance handling and leakage-safe features.',
+    technologies: ['Scikit-learn', 'TensorFlow', 'Keras'],
   },
   {
-    title: 'NLP',
-    description: 'Processing and understanding natural language for sentiment analysis, classification, and extraction.',
-    technologies: ['Text Processing', 'Classification', 'Rasa'],
+    title: 'AI automation',
+    description: 'Make.com workflows that connect Google Sheets, an LLM and LinkedIn for automated content publishing.',
+    technologies: ['Make.com', 'Webhooks', 'API integration'],
   },
   {
-    title: 'Machine Learning',
-    description: 'Building predictive models and classification systems with scikit-learn and evaluation pipelines.',
-    technologies: ['Random Forest', 'Model Evaluation', 'Feature Engineering'],
+    title: 'Computer vision',
+    description: 'Face verification with liveness checks, hand-gesture recognition and real-time webcam pipelines.',
+    technologies: ['OpenCV', 'DeepFace', 'MediaPipe'],
   },
 ];

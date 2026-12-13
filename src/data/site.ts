@@ -11,8 +11,9 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
+  { name: 'Projects', href: '/projects' },
+  { name: 'Experience', href: '/', anchor: 'experience' },
   { name: 'Skills', href: '/', anchor: 'skills' },
-  { name: 'Projects', href: '/', anchor: 'projects' },
   { name: 'Contact', href: '/contact' },
 ];
 
@@ -29,17 +30,17 @@ export const contact = {
 
 export const hero = {
   name: 'Surag M S',
-  eyebrow: 'Applied AI Engineer',
-  headline: 'I build intelligent software for real-world problems.',
+  eyebrow: 'AI Engineer · Full-Stack Developer',
+  headline: 'Building Intelligent Software. Engineering the Future with AI.',
   subhead:
-    'Applied AI Engineer and Full-Stack Developer building AI-powered applications, automation systems, intelligent products, and scalable web/mobile experiences.',
-  ctaPrimary: { label: 'Explore My Work', href: '/projects' },
+    'AI Engineer and Full-Stack Developer with 3+ years of experience building AI-powered applications, SaaS platforms, automation systems and enterprise software, from Django and ASP.NET Core back ends to React front ends and LLM integrations.',
+  ctaPrimary: { label: 'Explore Projects', href: '/projects' },
   ctaSecondary: { label: 'Download Resume', href: '/Resume Surag M S.pdf' },
   ctaContact: { label: "Let's Connect", href: '/contact' },
   cover: '/hero-cover.webp',
   coverAlt:
-    'Surag M S working on his laptop — Applied AI Engineer and Full-Stack Developer',
-  floatingLabels: ['AI', 'AUTOMATION', 'PYTHON', 'FULL STACK', 'RAG', 'ANDROID'],
+    'Surag M S, AI Engineer and Full-Stack Developer, working on a laptop',
+  floatingLabels: ['AI', 'LLM', 'PYTHON', 'DJANGO', '.NET', 'REACT'],
 };
 
 export const github = {
@@ -48,18 +49,18 @@ export const github = {
 };
 
 export const executiveSummary = [
-  'Surag M S is an Applied AI Engineer and Software Engineer based in Kerala, India.',
-  'He builds AI-powered applications, automation systems, full-stack products, and intelligent digital experiences.',
-  'His work spans applied AI, backend engineering, frontend development, mobile applications, and data-driven systems.',
-  'His engineering focus is practical delivery: systems that solve real problems, stay maintainable, and deliver measurable outcomes.',
-  'He is open to AI engineering, software engineering, and full-stack product opportunities.',
+  'AI Engineer and Full-Stack Developer based in Thrissur, Kerala, India, with 3+ years of hands-on development experience.',
+  'Builds AI-powered applications, SaaS platforms, automation systems and enterprise software, combining AI engineering, backend engineering and full-stack product development.',
+  'Core stack: Python, Django, FastAPI, ASP.NET Core, React, TypeScript, PostgreSQL, Gemini and Groq APIs, Docker and CI/CD.',
+  'Practical delivery focus: systems that solve real problems, stay maintainable, and are honest about what they do and do not do.',
+  'Open to fully remote AI engineering, backend and full-stack roles with international teams, startups and enterprises.',
 ];
 
 export const meta = {
   siteName: 'Surag M S',
-  title: 'Surag M S | Applied AI Engineer • Software Engineer • Full-Stack Developer',
+  title: 'Surag M S | AI Engineer & Full-Stack Developer (Python, Django, React, .NET)',
   description:
-    'Surag M S is an Applied AI Engineer and Software Engineer building AI-powered applications, automation systems, full-stack products, and intelligent digital experiences.',
+    'Surag M S is an AI Engineer and Full-Stack Developer in Kerala, India, building AI-powered applications, SaaS platforms and automation systems with Python, Django, ASP.NET Core, React and LLM APIs. Open to remote roles.',
   keywords: [
     // Personal Branding
     'Surag M S',
@@ -70,6 +71,11 @@ export const meta = {
     'AI Engineer',
     'AI Engineer India',
     'AI Engineer Kerala',
+    'Python Django Developer',
+    'Full Stack Developer Kerala',
+    'Backend Software Engineer',
+    'Generative AI Developer',
+    'Remote AI Engineer India',
     'Software Engineer',
     'Full Stack Developer',
     'Full-Stack Developer',
@@ -108,8 +114,8 @@ export const meta = {
     'AI Automation',
     // Projects
     'Trendora',
-    'Project-Foresight',
-    'Hexabil Enterprises',
+    'FORESIGHT',
+    'HexaBill',
     'HexaCV',
     'Stress Detection',
     // Locations
@@ -138,21 +144,23 @@ export const personStructuredData = {
   name: 'Surag M S',
   url: meta.siteUrl,
   image: meta.ogImage,
-  jobTitle: 'Applied AI Engineer | Software Engineer | Full-Stack Developer',
+  jobTitle: 'AI Engineer | Full-Stack Developer',
   description: meta.description,
   email: `mailto:${contact.email}`,
   telephone: contact.phone,
+  worksFor: { '@type': 'Organization', name: 'HexaStack Solutions' },
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Thrissur',
     addressRegion: 'Kerala',
     addressCountry: 'IN',
   },
-  sameAs: [contact.linkedin, contact.github, contact.youtube],
+  sameAs: [contact.linkedin, contact.github],
   alumniOf: {
     '@type': 'CollegeOrUniversity',
     name: 'University of Calicut',
   },
+  knowsLanguage: ['en', 'ml'],
   knowsAbout: [
     'Artificial Intelligence',
     'Machine Learning',

@@ -1,20 +1,14 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, ExternalLink, Github, Instagram } from 'lucide-react';
-
-const InstagramIcon = () => <Instagram size={16} />;
+import { ArrowLeft, CheckCircle2, ExternalLink, Github, Info } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import PageHero from '../components/PageHero';
 import Seo from '../components/Seo';
-import { getProjectBySlug } from '../data/projects';
+import { getProjectBySlug, statusLabels } from '../data/projects';
 import { meta } from '../data/site';
 
-const projectImages: Record<string, string> = {
-  hexacv: '/homecover.jpg',
-  hexabill: '/hexastackpromotion.png',
-  'stress-detection': '/contactcover.jpg',
-};
+const FALLBACK_COVER = '/homecover2.jpg';
 
 const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -57,15 +51,16 @@ const ProjectDetail = () => {
         title={project.title}
         description={project.description}
         keywords={[...meta.keywords, project.title, ...project.techStack]}
-        image={projectImages[slug] ?? '/preview.png'}
+        image="/preview.png"
         type="article"
         jsonLd={{
           '@context': 'https://schema.org',
-          '@type': 'SoftwareSourceCode',
+          '@type': project.sourceUrl ? 'SoftwareSourceCode' : 'CreativeWork',
           name: project.title,
           url: projectUrl,
           description: project.description,
           programmingLanguage: project.techStack.join(', '),
+          ...(project.sourceUrl ? { codeRepository: project.sourceUrl } : {}),
           creator: {
             '@type': 'Person',
             name: 'Surag M S',
@@ -79,16 +74,16 @@ const ProjectDetail = () => {
         eyebrow="Project Detail"
         title={project.title}
         description={project.description}
-        image={projectImages[slug] ?? '/preview.png'}
+        image={project.screenshot ?? FALLBACK_COVER}
         stats={[
-          { label: 'Category', value: 'Case study' },
-          { label: 'Stack items', value: `${project.techStack.length}` },
-          { label: 'Live', value: project.liveUrl && project.liveUrl !== 'coming-soon' ? 'Yes' : 'Soon' },
-          { label: 'Slug', value: slug },
+          { label: 'Status', value: statusLabels[project.status] },
+          { label: 'Technologies', value: `${project.techStack.length}` },
+          { label: 'Live demo', value: project.liveUrl ? 'Available' : 'Not public' },
+          { label: 'Source', value: project.sourceUrl ? 'GitHub' : 'Private' },
         ]}
         actions={[
           { href: '/projects', label: 'Back to projects', variant: 'secondary' },
-          ...(project.liveUrl && project.liveUrl !== 'coming-soon'
+          ...(project.liveUrl
             ? [{ href: project.liveUrl, label: 'Open live project', external: true as const }]
             : []),
         ]}
@@ -125,21 +120,31 @@ const ProjectDetail = () => {
                 </section>
               ) : null}
 
+              {project.statusNote ? (
+                <section className="flex items-start gap-3 rounded-[1.75rem] border border-amber-500/20 bg-amber-500/5 p-6" aria-label="Project status">
+                  <Info size={18} className="mt-1 shrink-0 text-amber-300" aria-hidden="true" />
+                  <p className="text-sm font-medium leading-7 text-slate-300">{project.statusNote}</p>
+                </section>
+              ) : null}
+
+              {project.solution ? (
+                <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
+                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Solution</h2>
+                  <p className="mt-4 text-base font-medium leading-8 text-slate-300">{project.solution}</p>
+                </section>
+              ) : null}
+
+              {project.myContribution ? (
+                <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
+                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">My contribution</h2>
+                  <p className="mt-4 text-base font-medium leading-8 text-slate-300">{project.myContribution}</p>
+                </section>
+              ) : null}
+
               {project.architectureOverview ? (
                 <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Architecture</p>
                   <p className="mt-4 text-base font-medium leading-8 text-slate-300">{project.architectureOverview}</p>
-                </section>
-              ) : null}
-
-              {project.keyDecisions && project.keyDecisions.length > 0 ? (
-                <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Key decisions</p>
-                  <ul className="mt-4 space-y-3 text-base font-medium leading-8 text-slate-300">
-                    {project.keyDecisions.map((decision) => (
-                      <li key={decision}>- {decision}</li>
-                    ))}
-                  </ul>
                 </section>
               ) : null}
 
@@ -175,28 +180,10 @@ const ProjectDetail = () => {
                 </section>
               ) : null}
 
-              {project.whatILearned ? (
-                <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">What I learned</p>
-                  <p className="mt-4 text-base font-medium leading-8 text-slate-300">{project.whatILearned}</p>
-                </section>
-              ) : null}
-
-              {project.futureImprovements && project.futureImprovements.length > 0 ? (
-                <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Future improvements</p>
-                  <ul className="mt-4 space-y-3 text-base font-medium leading-8 text-slate-300">
-                    {project.futureImprovements.map((item) => (
-                      <li key={item}>- {item}</li>
-                    ))}
-                  </ul>
-                </section>
-              ) : null}
-
               <section className="rounded-[1.75rem] border border-white/10 bg-slate-900/70 p-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Links</p>
+                <h2 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-blue-300">Links</h2>
                 <div className="mt-4 flex flex-wrap gap-3">
-                  {project.liveUrl && project.liveUrl !== 'coming-soon' ? (
+                  {project.liveUrl ? (
                     <a
                       href={project.liveUrl}
                       target="_blank"
@@ -214,18 +201,26 @@ const ProjectDetail = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-white/20 hover:bg-white/10"
                     >
-                      {project.sourceUrl.includes('instagram.com') ? (
-                        <>
-                          Discuss on Instagram
-                          <InstagramIcon />
-                        </>
-                      ) : (
-                        <>
-                          Repository
-                          <Github size={16} />
-                        </>
-                      )}
+                      Source on GitHub
+                      <Github size={16} aria-hidden="true" />
                     </a>
+                  ) : null}
+                  {project.extraLinks?.map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-white/20 hover:bg-white/10"
+                    >
+                      {link.label}
+                      <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                  ))}
+                  {!project.liveUrl && !project.sourceUrl ? (
+                    <p className="text-sm font-medium text-slate-400">
+                      This is a private project, so there is no public code or demo. Ask me about it in an interview or via the contact page.
+                    </p>
                   ) : null}
                 </div>
               </section>

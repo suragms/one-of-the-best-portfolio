@@ -8,6 +8,7 @@ import {
   FlaskConical, Cloud, ArrowRightLeft, DollarSign, Smartphone,
   Bot, Gamepad2, Globe, Clock, Newspaper, Compass, Box, Hexagon, Instagram,
 } from 'lucide-react';
+import { statusLabels, type ProjectStatus } from '../data/projects';
 
 export interface ProjectCardProps {
   title: string;
@@ -20,8 +21,7 @@ export interface ProjectCardProps {
   liveUrl?: string;
   sourceUrl?: string;
   variant?: 'light' | 'dark';
-  isLiveProduct?: boolean;
-  isPlanned?: boolean;
+  status?: ProjectStatus;
   clientBadge?: string;
   headlineMetric?: string;
   actionText?: string;
@@ -74,8 +74,7 @@ const ProjectCard = ({
   technologies,
   liveUrl,
   sourceUrl,
-  isLiveProduct,
-  isPlanned,
+  status,
   clientBadge,
   headlineMetric,
   actionText,
@@ -147,25 +146,21 @@ const ProjectCard = ({
         {/* Gradient fade */}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-60" />
 
-        {/* Badges */}
-        {(isLiveProduct || isPlanned || clientBadge) && (
+        {/* Status badge: always truthful (live / client / internship / prototype ...) */}
+        {status && (
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-            {isLiveProduct && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-green-500/15 px-2.5 py-1 text-[11px] font-medium text-green-400 backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse" />
-                Live
-              </span>
-            )}
-            {isPlanned && (
-              <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] font-medium text-amber-400 backdrop-blur-sm">
-                Planned
-              </span>
-            )}
-            {clientBadge && (
-              <span className="rounded-full bg-blue-500/15 px-2.5 py-1 text-[11px] font-medium text-blue-400 backdrop-blur-sm">
-                {clientBadge}
-              </span>
-            )}
+            <span
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium backdrop-blur-sm ${
+                status === 'live'
+                  ? 'bg-green-500/15 text-green-300'
+                  : status === 'in-development' || status === 'prototype'
+                    ? 'bg-amber-500/15 text-amber-300'
+                    : 'bg-blue-500/15 text-blue-300'
+              }`}
+            >
+              {status === 'live' && <span className="h-1.5 w-1.5 rounded-full bg-green-400" aria-hidden="true" />}
+              {statusLabels[status]}
+            </span>
           </div>
         )}
       </div>
@@ -178,6 +173,7 @@ const ProjectCard = ({
             {title}
           </h3>
           <ArrowUpRight
+            aria-hidden="true"
             className={`mt-0.5 h-4 w-4 shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-400 ${
               isDark ? 'text-slate-600' : 'text-slate-400'
             }`}
@@ -229,7 +225,7 @@ const ProjectCard = ({
               to={caseStudyHref}
               className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-blue-500 hover:shadow-md hover:shadow-blue-500/20"
             >
-              {actionText || 'Case Study'}
+              {actionText || 'Case study'}
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           )}
@@ -244,7 +240,9 @@ const ProjectCard = ({
                   : 'border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-900'
               }`}
             >
-              Live <ExternalLink className="h-3 w-3" />
+              <span aria-hidden="true">Live</span>
+              <span className="sr-only">Open {title} live demo</span>
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
           )}
           {sourceUrl && (
@@ -252,7 +250,7 @@ const ProjectCard = ({
               href={sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={sourceUrl.includes('instagram.com') ? 'Contact about this project on Instagram' : `${title} source code`}
+              aria-label={`${title} source code on GitHub`}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-all ${
                 isDark
                   ? 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-white'
